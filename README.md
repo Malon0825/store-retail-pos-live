@@ -11,7 +11,9 @@ Scan to sell. Know your stock. See what to buy and how much you earn.
 &nbsp;
 <a href="https://malon0825.github.io/store-retail-pos-live/"><img alt="Website" src="https://img.shields.io/badge/Website-Store_POS-6a4ff0?style=for-the-badge"></a>
 
-✓ Free for 30 days &nbsp;·&nbsp; ✓ Works without internet &nbsp;·&nbsp; ✓ Cash and GCash
+**Free to try for 30 days. Pay only if you like it.**
+
+✓ No card, no sign-up &nbsp;·&nbsp; ✓ Works without internet &nbsp;·&nbsp; ✓ Cash and GCash
 
 <br>
 
@@ -32,6 +34,19 @@ Scan to sell. Know your stock. See what to buy and how much you earn.
 | 📊 **Sales and profit** | Today, this week, or any day you pick. |
 | 📶 **No internet needed** | Sell all day without signal. Your data stays on your phone. |
 | 👥 **Helpers welcome** | Helpers sell on their phones. Only the owner sees reports. |
+
+## Plans
+
+Free to try for 30 days, with every feature. Like it? Pick a plan and keep everything you added.
+
+| Plan | Helper phones | Price |
+|---|---|---|
+| Free trial | any | ₱0 for 30 days |
+| Solo | 0 (just you) | ₱149 / month |
+| Duo | 1 | ₱249 / month |
+| Team | up to 3 (+₱99 each extra) | ₱399 / month |
+
+Every plan has every feature. Want to pay once? Ask about a one-time license.
 
 ## Install
 

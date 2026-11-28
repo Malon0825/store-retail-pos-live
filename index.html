@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Store POS · Sell, count and grow your store</title>
-<meta name="description" content="Store POS is a simple point-of-sale app for small stores. Scan to sell, track stock, know what to buy, and see your sales. Works without internet. Free for 30 days.">
+<meta name="description" content="Store POS is a simple point-of-sale app for small stores. Scan to sell, track stock, know what to buy, and see your sales. Works without internet. Free to try for 30 days. Pay only if you like it.">
 <meta name="theme-color" content="#1462d2">
 <meta property="og:title" content="Store POS">
-<meta property="og:description" content="Scan to sell, track stock, see your sales. Works without internet. Free for 30 days.">
+<meta property="og:description" content="Scan to sell, track stock, see your sales. Works without internet. Free to try, pay only if you like it.">
 <meta property="og:image" content="assets/sell.jpg">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -116,6 +116,18 @@ h2 { font-size: clamp(30px, 4.2vw, 46px); letter-spacing: -.03em; line-height: 1
 .shot span { color: var(--muted); font-weight: 600; font-size: 15px; }
 @media (min-width: 1100px) { .shots { justify-content: center; overflow: visible; } }
 
+/* Plans */
+.plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+.plan { display: flex; flex-direction: column; gap: 6px; }
+.plan h3 { margin: 10px 0 0; }
+.plan .price { font-size: 38px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+.plan .price small { font-size: 16px; font-weight: 700; color: var(--muted); letter-spacing: 0; margin-left: 2px; }
+.plan-tag { align-self: flex-start; font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; }
+.plan.best { background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 24px 50px -22px rgba(20,90,210,.6); }
+.plan.best p, .plan.best .price small { color: rgba(255,255,255,.85); }
+.plan.best .plan-tag { background: rgba(255,255,255,.2); color: #fff; }
+.plans-note { text-align: center; margin: 26px 0 0; color: var(--ink-2); font-weight: 600; }
+
 /* Steps */
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: s; }
 .step { position: relative; padding-top: 70px; }
@@ -152,12 +164,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space
   .cta, .facts { justify-content: center; }
   .phones { height: 520px; }
   .phone { width: 230px; }
-  .grid, .steps { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .grid, .steps, .plans { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .panel { grid-template-columns: minmax(0, 1fr); padding: 40px 28px; text-align: center; }
   .top nav a:not(.btn) { display: none; }
 }
 @media (max-width: 560px) {
-  .grid, .steps { grid-template-columns: minmax(0, 1fr); }
+  .grid, .steps, .plans { grid-template-columns: minmax(0, 1fr); }
   .phones { height: 460px; }
   .phone { width: 210px; border-radius: 34px; padding: 7px; }
   .phone img { border-radius: 28px; }
@@ -178,6 +190,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space
     <nav>
       <a href="#features">Features</a>
       <a href="#screens">Screens</a>
+      <a href="#plans">Plans</a>
       <a href="#install">Install</a>
       <a class="btn btn-primary btn-sm" href="https://github.com/Malon0825/store-retail-pos-live/releases/download/v1.0.0/StorePOS-1.0.0.apk">Download</a>
     </nav>
@@ -198,7 +211,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space
         <a class="btn btn-soft" href="#screens">See the app</a>
       </div>
       <div class="facts">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Free for 30 days</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Free to try for 30 days</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Works without internet</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Cash and GCash</span>
       </div>
@@ -247,6 +260,23 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space
     </div>
   </section>
 
+  <section id="plans">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">Plans</span>
+        <h2>Free to try. Pay only if you like it.</h2>
+        <p class="sub">Every plan has every feature. Pick by how many phones help you sell.</p>
+      </div>
+      <div class="plans">
+        <article class="card plan rv"><span class="plan-tag t-good">First 30 days</span><h3>Free trial</h3><div class="price">₱0</div><p>Every feature. No card, no sign-up.</p></article>
+        <article class="card plan rv"><span class="plan-tag t-blue">Just you</span><h3>Solo</h3><div class="price">₱149<small>/month</small></div><p>Owner sells alone.</p></article>
+        <article class="card plan best rv"><span class="plan-tag">You + 1 helper</span><h3>Duo</h3><div class="price">₱249<small>/month</small></div><p>You plus 1 helper phone.</p></article>
+        <article class="card plan rv"><span class="plan-tag t-violet">Busy store</span><h3>Team</h3><div class="price">₱399<small>/month</small></div><p>You plus up to 3 helper phones. +₱99 for each extra.</p></article>
+      </div>
+      <p class="plans-note rv">Want to pay once instead? Ask us about a one-time license.</p>
+    </div>
+  </section>
+
   <section id="install">
     <div class="wrap">
       <div class="head rv">
@@ -265,8 +295,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space
     <div class="wrap">
       <div class="panel rv">
         <div>
-          <h2>Try it free for 30 days</h2>
-          <p>No card needed. Keep everything you add when you continue.</p>
+          <h2>Free to try. Pay only if you like it.</h2>
+          <p>Use every feature free for 30 days. No card, no sign-up. Like it? Pick a plan and keep everything you added.</p>
         </div>
         <div>
           <a class="btn btn-soft" href="https://github.com/Malon0825/store-retail-pos-live/releases/download/v1.0.0/StorePOS-1.0.0.apk">
@@ -284,7 +314,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space
       <div class="head rv"><span class="eyebrow">Questions</span><h2>Good to know</h2></div>
       <div class="faq">
         <details class="rv"><summary>Do I need internet?</summary><p>No. You can sell all day without it. The app only goes online now and then to check your plan.</p></details>
-        <details class="rv"><summary>What happens after 30 days?</summary><p>Pay for a plan to keep going. The app reminds you 3 days before. Your items and sales stay safe.</p></details>
+        <details class="rv"><summary>Do I pay anything to try?</summary><p>No. Download it and use every feature free for 30 days. No card and no sign-up.</p></details>
+        <details class="rv"><summary>What happens after 30 days?</summary><p>If you like it, pick a plan and pay by GCash, Maya or cash. The app reminds you 3 days before. Your items and sales stay safe.</p></details>
         <details class="rv"><summary>Can my helpers use it?</summary><p>Yes. Helpers install the same app and join your store. They can sell and count stock. Only you see reports.</p></details>
         <details class="rv"><summary>Is my data safe?</summary><p>Your sales stay on your phone. You can make a backup any time from the menu.</p></details>
         <details class="rv"><summary>My phone says the app is not safe?</summary><p>Phones warn about apps not from the Play Store. Store POS is safe to install. Tap <b>Install anyway</b> or allow installs from your browser.</p></details>
