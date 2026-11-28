@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Store POS · Sell, count and grow your store</title>
+<meta name="description" content="Store POS is a simple point-of-sale app for small stores. Scan to sell, track stock, know what to buy, and see your sales. Works without internet. Free for 30 days.">
+<meta name="theme-color" content="#1462d2">
+<meta property="og:title" content="Store POS">
+<meta property="og:description" content="Scan to sell, track stock, see your sales. Works without internet. Free for 30 days.">
+<meta property="og:image" content="assets/sell.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #18203a; --ink-2: #4a5470; --muted: #59617a; --ground: #f3f6fc;
+  --blue: #1462d2; --blue-ink: #0f4fb5; --blue-tint: #e3eefd;
+  --good-bg: #e2f5eb; --good-ink: #0a5c39; --warn-bg: #ffeedc; --warn-ink: #8a4300;
+  --violet-bg: #ece6ff; --violet-ink: #5236b8; --pink-bg: #ffe6f1; --pink-ink: #a3245d;
+  --grad: radial-gradient(120% 90% at 100% 0%, rgba(120,205,255,.6) 0, rgba(120,205,255,0) 55%), linear-gradient(135deg, #1f78e6 0%, #1668da 55%, #0c52c8 100%);
+  --glass: rgba(255,255,255,.72); --line: rgba(24,32,58,.08);
+  --shadow: 0 24px 60px -24px rgba(20,60,140,.28), 0 2px 8px rgba(20,60,140,.06);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: var(--ink); background: var(--ground); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+.wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
+
+/* Soft orbs, like the app */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bg i { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .9; animation: drift 22s ease-in-out infinite alternate; }
+.bg i:nth-child(1) { width: 520px; height: 520px; left: -160px; top: -160px; background: #cfe4ff; }
+.bg i:nth-child(2) { width: 480px; height: 480px; right: -180px; top: 30vh; background: #e6ddff; animation-delay: -7s; }
+.bg i:nth-child(3) { width: 440px; height: 440px; left: 20vw; bottom: -200px; background: #ffe3f0; animation-delay: -14s; }
+@keyframes drift { to { transform: translate(60px, 40px) scale(1.12); } }
+
+/* Top bar */
+.top { position: sticky; top: 12px; z-index: 10; margin-top: 12px; }
+.top .wrap { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; border-radius: 22px; background: var(--glass); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 8px 30px -12px rgba(20,60,140,.2); border: 1px solid rgba(255,255,255,.8); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; }
+.brand img { width: 36px; height: 36px; border-radius: 11px; }
+.top nav { margin-left: auto; display: flex; gap: 4px; }
+.top nav a { text-decoration: none; font-weight: 700; font-size: 15px; color: var(--ink-2); padding: 10px 14px; border-radius: 14px; }
+.top nav a:not(.btn):hover { background: var(--blue-tint); color: var(--blue-ink); }
+.top nav a.btn { color: #fff; padding: 0 18px; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 26px; border-radius: 18px; font: inherit; font-weight: 800; font-size: 17px; text-decoration: none; border: 0; cursor: pointer; transition: transform .2s cubic-bezier(.2,.9,.25,1.1), box-shadow .2s; }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--grad); color: #fff; box-shadow: 0 14px 32px rgba(20,100,220,.34); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(20,100,220,.42); }
+.btn-soft { background: #fff; color: var(--ink); box-shadow: 0 6px 18px -8px rgba(20,60,140,.25); }
+.btn-sm { min-height: 44px; padding: 0 18px; font-size: 15px; border-radius: 14px; }
+.btn svg { width: 22px; height: 22px; flex: none; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: 72px 0 56px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #fff; font-weight: 700; font-size: 14px; color: var(--blue-ink); box-shadow: 0 6px 18px -8px rgba(20,60,140,.25); }
+.chip b { width: 8px; height: 8px; border-radius: 50%; background: #18b26b; box-shadow: 0 0 0 4px #d6f3e4; }
+h1 { font-size: clamp(40px, 6.2vw, 68px); line-height: 1.02; letter-spacing: -.035em; margin: 22px 0 18px; font-weight: 800; }
+h1 .g { background: linear-gradient(135deg, #1f78e6, #6a4ff0 60%, #e0569b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { font-size: clamp(18px, 2vw, 21px); line-height: 1.5; color: var(--ink-2); margin: 0 0 30px; max-width: 30em; font-weight: 500; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; color: var(--muted); font-weight: 600; font-size: 15px; }
+.facts span { display: inline-flex; align-items: center; gap: 8px; }
+.facts svg { width: 18px; height: 18px; color: var(--blue); }
+
+/* Phones */
+.phones { position: relative; height: 620px; }
+.phone { position: absolute; width: 268px; border-radius: 42px; padding: 9px; background: linear-gradient(160deg, #ffffff, #e8eefb); box-shadow: var(--shadow), inset 0 0 0 1px rgba(255,255,255,.9); }
+.phone img { border-radius: 34px; width: 100%; aspect-ratio: 720 / 1548; object-fit: cover; object-position: top; }
+.phone.p1 { left: 50%; top: 0; transform: translateX(-50%); z-index: 3; animation: float 7s ease-in-out infinite; }
+.phone.p2 { left: 2%; top: 70px; transform: rotate(-8deg) scale(.86); z-index: 2; opacity: .96; }
+.phone.p3 { right: 2%; top: 70px; transform: rotate(8deg) scale(.86); z-index: 2; opacity: .96; }
+@keyframes float { 50% { transform: translateX(-50%) translateY(-12px); } }
+.badge { position: absolute; z-index: 4; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 18px; background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--shadow); font-weight: 800; font-size: 15px; border: 1px solid rgba(255,255,255,.85); }
+.badge small { display: block; font-weight: 600; color: var(--muted); font-size: 12px; }
+.badge .ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; }
+.badge .ic svg { width: 20px; height: 20px; }
+.badge.b1 { left: 0; bottom: 70px; }
+.badge.b2 { right: 0; top: 40px; }
+
+/* Sections */
+section { padding: 72px 0; }
+.eyebrow { font-weight: 800; color: var(--blue); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+h2 { font-size: clamp(30px, 4.2vw, 46px); letter-spacing: -.03em; line-height: 1.08; margin: 10px 0 14px; font-weight: 800; }
+.sub { color: var(--ink-2); font-size: 18px; line-height: 1.55; margin: 0; max-width: 36em; font-weight: 500; }
+.head { text-align: center; display: flex; flex-direction: column; align-items: center; margin-bottom: 44px; }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.card { background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.85); border-radius: 26px; padding: 26px; box-shadow: 0 12px 34px -18px rgba(20,60,140,.25); transition: transform .3s cubic-bezier(.2,.9,.25,1.1), box-shadow .3s; }
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.card .ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 18px; }
+.card .ic svg { width: 26px; height: 26px; }
+.card h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -.01em; }
+.card p { margin: 0; color: var(--ink-2); line-height: 1.5; font-weight: 500; }
+.t-blue { background: var(--blue-tint); color: var(--blue-ink); }
+.t-good { background: var(--good-bg); color: var(--good-ink); }
+.t-warn { background: var(--warn-bg); color: var(--warn-ink); }
+.t-violet { background: var(--violet-bg); color: var(--violet-ink); }
+.t-pink { background: var(--pink-bg); color: var(--pink-ink); }
+.t-sky { background: #e0f3ff; color: #0b5f8f; }
+
+/* Screens gallery */
+.shots { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 16px 30px; margin: 0 -16px; scrollbar-width: none; }
+.shots::-webkit-scrollbar { display: none; }
+.shot { flex: 0 0 250px; margin: 0; scroll-snap-align: center; text-align: center; }
+.shot .phone { position: relative; width: 100%; }
+.shot b { display: block; margin-top: 18px; font-size: 18px; }
+.shot span { color: var(--muted); font-weight: 600; font-size: 15px; }
+@media (min-width: 1100px) { .shots { justify-content: center; overflow: visible; } }
+
+/* Steps */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: s; }
+.step { position: relative; padding-top: 70px; }
+.step::before { counter-increment: s; content: counter(s); position: absolute; top: 22px; left: 26px; width: 36px; height: 36px; border-radius: 12px; background: var(--grad); color: #fff; font-weight: 800; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(20,100,220,.3); }
+
+/* Big download panel */
+.panel { position: relative; overflow: hidden; border-radius: 34px; background: var(--grad); color: #fff; padding: 56px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; box-shadow: 0 30px 70px -30px rgba(20,90,210,.6); }
+.panel::after { content: ""; position: absolute; right: -120px; top: -160px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.28), transparent 65%); }
+.panel h2 { margin: 0 0 10px; color: #fff; }
+.panel p { margin: 0; color: rgba(255,255,255,.88); font-size: 18px; font-weight: 500; line-height: 1.5; }
+.panel .btn-soft { position: relative; z-index: 1; color: var(--blue-ink); min-height: 62px; font-size: 18px; }
+.panel .meta { margin-top: 14px; font-size: 14px; color: rgba(255,255,255,.75); font-weight: 600; }
+
+/* FAQ */
+.faq { max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
+details { background: var(--glass); border: 1px solid rgba(255,255,255,.85); border-radius: 20px; padding: 0 22px; box-shadow: 0 8px 24px -16px rgba(20,60,140,.25); }
+summary { cursor: pointer; list-style: none; padding: 20px 0; font-weight: 800; font-size: 17px; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 24px; line-height: 1; color: var(--blue); transition: transform .25s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { margin: 0 0 20px; color: var(--ink-2); line-height: 1.55; font-weight: 500; }
+
+footer { padding: 40px 0 56px; color: var(--muted); font-weight: 600; font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+
+/* Reveal on scroll */
+.rv { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .bg i, .phone.p1 { animation: none; } }
+
+@media (max-width: 920px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-top: 44px; text-align: center; }
+  .hero .lead { margin-inline: auto; }
+  .cta, .facts { justify-content: center; }
+  .phones { height: 520px; }
+  .phone { width: 230px; }
+  .grid, .steps { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .panel { grid-template-columns: minmax(0, 1fr); padding: 40px 28px; text-align: center; }
+  .top nav a:not(.btn) { display: none; }
+}
+@media (max-width: 560px) {
+  .grid, .steps { grid-template-columns: minmax(0, 1fr); }
+  .phones { height: 460px; }
+  .phone { width: 210px; border-radius: 34px; padding: 7px; }
+  .phone img { border-radius: 28px; }
+  .phone.p2 { left: -14%; } .phone.p3 { right: -14%; }
+  .badge.b1 { left: 4px; bottom: 30px; } .badge.b2 { right: 4px; top: 12px; }
+  .badge { padding: 10px 12px; font-size: 14px; }
+  section { padding: 52px 0; }
+  .panel .btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/logo.png" alt="">Store POS</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#screens">Screens</a>
+      <a href="#install">Install</a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/Malon0825/store-retail-pos-live/releases/download/v1.0.0/StorePOS-1.0.0.apk">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="chip"><b></b>New · Version 1.0.0</span>
+      <h1>Run your store <span class="g">from your phone.</span></h1>
+      <p class="lead">Scan to sell. Know your stock. See what to buy and how much you earn. All in one simple app.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/Malon0825/store-retail-pos-live/releases/download/v1.0.0/StorePOS-1.0.0.apk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          Download for Android
+        </a>
+        <a class="btn btn-soft" href="#screens">See the app</a>
+      </div>
+      <div class="facts">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Free for 30 days</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Works without internet</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Cash and GCash</span>
+      </div>
+    </div>
+
+    <div class="phones" aria-label="Store POS screens">
+      <div class="phone p2"><img src="assets/products.webp" alt="Products list with stock left" loading="eager"></div>
+      <div class="phone p3"><img src="assets/reports.webp" alt="Reports with total sales and profit" loading="eager"></div>
+      <div class="phone p1"><img src="assets/sell.webp" alt="Selling screen with the total to pay" loading="eager"></div>
+      <div class="badge b1"><span class="ic t-good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V10M10 20V4M15 20v-7M20 20V8"/></svg></span><span>₱738 profit<small>this week</small></span></div>
+      <div class="badge b2"><span class="ic t-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 8v8M11 8v8M14 8v8M17 8v8"/></svg></span><span>Scan to sell<small>with the camera</small></span></div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">Everything you need</span>
+        <h2>Made for small stores</h2>
+        <p class="sub">Big buttons, few words. Easy for you and your helpers.</p>
+      </div>
+      <div class="grid">
+        <article class="card rv"><div class="ic t-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 8v8M11 8v8M14 8v8M17 8v8"/></svg></div><h3>Scan to sell</h3><p>Point the camera at a barcode. Done. Tap a picture for items with no barcode.</p></article>
+        <article class="card rv"><div class="ic t-good"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div><h3>Know your stock</h3><p>See how many are left and when they will run out. Packs, pieces and kilos.</p></article>
+        <article class="card rv"><div class="ic t-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg></div><h3>Buy list</h3><p>The app tells you what is running low, so you never run out.</p></article>
+        <article class="card rv"><div class="ic t-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V10M10 20V4M15 20v-7M20 20V8"/></svg></div><h3>Sales and profit</h3><p>Today, this week, any day you pick. See sales, refunds and how much you earn.</p></article>
+        <article class="card rv"><div class="ic t-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><path d="M3 3l18 18"/></svg></div><h3>No internet needed</h3><p>Sell all day even when the signal is gone. Your data stays on your phone.</p></article>
+        <article class="card rv"><div class="ic t-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></div><h3>Helpers welcome</h3><p>Your helpers can sell on their phones. Only you see the reports.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">Take a look</span>
+        <h2>Clean. Fast. Simple.</h2>
+        <p class="sub">Every screen is made to be used with one hand, at a busy counter.</p>
+      </div>
+      <div class="shots rv">
+        <figure class="shot"><div class="phone"><img src="assets/sell.webp" alt="Sell screen" loading="lazy"></div><b>Sell</b><span>Scan, tap, pay</span></figure>
+        <figure class="shot"><div class="phone"><img src="assets/products.webp" alt="Products screen" loading="lazy"></div><b>Products</b><span>Stock at a glance</span></figure>
+        <figure class="shot"><div class="phone"><img src="assets/buylist.webp" alt="Buy list screen" loading="lazy"></div><b>Buy list</b><span>What to buy next</span></figure>
+        <figure class="shot"><div class="phone"><img src="assets/reports.webp" alt="Reports screen" loading="lazy"></div><b>Reports</b><span>Sales and profit</span></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">Get started</span>
+        <h2>Ready in 3 steps</h2>
+      </div>
+      <div class="steps">
+        <div class="card step rv"><h3>Download</h3><p>Tap <b>Download for Android</b> on your phone.</p></div>
+        <div class="card step rv"><h3>Install</h3><p>Open the file. If your phone asks, allow it to install apps.</p></div>
+        <div class="card step rv"><h3>Set up your store</h3><p>Type your store name. Add your items. Start selling.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="panel rv">
+        <div>
+          <h2>Try it free for 30 days</h2>
+          <p>No card needed. Keep everything you add when you continue.</p>
+        </div>
+        <div>
+          <a class="btn btn-soft" href="https://github.com/Malon0825/store-retail-pos-live/releases/download/v1.0.0/StorePOS-1.0.0.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+            Download Store POS
+          </a>
+          <div class="meta">Android 7 or newer · Version 1.0.0</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="head rv"><span class="eyebrow">Questions</span><h2>Good to know</h2></div>
+      <div class="faq">
+        <details class="rv"><summary>Do I need internet?</summary><p>No. You can sell all day without it. The app only goes online now and then to check your plan.</p></details>
+        <details class="rv"><summary>What happens after 30 days?</summary><p>Pay for a plan to keep going. The app reminds you 3 days before. Your items and sales stay safe.</p></details>
+        <details class="rv"><summary>Can my helpers use it?</summary><p>Yes. Helpers install the same app and join your store. They can sell and count stock. Only you see reports.</p></details>
+        <details class="rv"><summary>Is my data safe?</summary><p>Your sales stay on your phone. You can make a backup any time from the menu.</p></details>
+        <details class="rv"><summary>My phone says the app is not safe?</summary><p>Phones warn about apps not from the Play Store. Store POS is safe to install. Tap <b>Install anyway</b> or allow installs from your browser.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/logo.png" alt="">Store POS</a>
+    <span>© 2026 Store POS · <a href="https://github.com/Malon0825/store-retail-pos-live/releases">All versions</a></span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
