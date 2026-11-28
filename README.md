@@ -7,7 +7,7 @@
 **Run your store from your phone.**
 Scan to sell. Know your stock. See what to buy and how much you earn.
 
-<a href="https://github.com/Malon0825/store-retail-pos-live/releases/download/v1.0.3/StorePOS-1.0.3.apk"><img alt="Download for Android" src="https://img.shields.io/badge/Download_for_Android-1.0.3-1462d2?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="https://github.com/Malon0825/store-retail-pos-live/releases/download/v1.0.4/StorePOS-1.0.4.apk"><img alt="Download for Android" src="https://img.shields.io/badge/Download_for_Android-1.0.4-1462d2?style=for-the-badge&logo=android&logoColor=white"></a>
 &nbsp;
 <a href="https://malon0825.github.io/store-retail-pos-live/"><img alt="Website" src="https://img.shields.io/badge/Website-Store_POS-6a4ff0?style=for-the-badge"></a>
 
@@ -50,7 +50,7 @@ Every plan has every feature. Want to pay once? Ask about a one-time license.
 
 ## Install
 
-1. On your Android phone, tap **[Download for Android](https://github.com/Malon0825/store-retail-pos-live/releases/download/v1.0.3/StorePOS-1.0.3.apk)**.
+1. On your Android phone, tap **[Download for Android](https://github.com/Malon0825/store-retail-pos-live/releases/download/v1.0.4/StorePOS-1.0.4.apk)**.
 2. Open the file. If your phone asks, allow it to install apps.
 3. Open **Store POS**, type your store name, and start selling.
 
